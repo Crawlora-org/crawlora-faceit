@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            faceit: FaceitApi { inner: Arc::clone(&inner) },
+            faceit: FaceitApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -342,21 +344,13 @@ pub struct FaceitApi {
 impl FaceitApi {
     pub async fn ban_reasons(&self, params: FaceitBanReasonsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-ban-reasons",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-ban-reasons", &params, RequestOptions::default())
             .await
     }
 
     pub async fn banlist(&self, params: FaceitBanlistParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-banlist",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-banlist", &params, RequestOptions::default())
             .await
     }
 
@@ -365,21 +359,13 @@ impl FaceitApi {
         params: FaceitBanlistStatsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-banlist-stats",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-banlist-stats", &params, RequestOptions::default())
             .await
     }
 
     pub async fn best_clips(&self, params: FaceitBestClipsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-best-clips",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-best-clips", &params, RequestOptions::default())
             .await
     }
 
@@ -388,11 +374,7 @@ impl FaceitApi {
         params: FaceitChampionshipParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-championship",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-championship", &params, RequestOptions::default())
             .await
     }
 
@@ -437,21 +419,13 @@ impl FaceitApi {
 
     pub async fn clip(&self, params: FaceitClipParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-clip",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-clip", &params, RequestOptions::default())
             .await
     }
 
     pub async fn clips(&self, params: FaceitClipsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-clips",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-clips", &params, RequestOptions::default())
             .await
     }
 
@@ -470,41 +444,25 @@ impl FaceitApi {
 
     pub async fn fpl(&self, params: FaceitFplParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-fpl",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-fpl", &params, RequestOptions::default())
             .await
     }
 
     pub async fn game_modes(&self, params: FaceitGameModesParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-game-modes",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-game-modes", &params, RequestOptions::default())
             .await
     }
 
     pub async fn games(&self, params: FaceitGamesParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-games",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-games", &params, RequestOptions::default())
             .await
     }
 
     pub async fn hub(&self, params: FaceitHubParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-hub",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-hub", &params, RequestOptions::default())
             .await
     }
 
@@ -513,11 +471,7 @@ impl FaceitApi {
         params: FaceitHubCategoriesParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-hub-categories",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-hub-categories", &params, RequestOptions::default())
             .await
     }
 
@@ -526,21 +480,13 @@ impl FaceitApi {
         params: FaceitHubMembershipsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-hub-memberships",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-hub-memberships", &params, RequestOptions::default())
             .await
     }
 
     pub async fn hubs(&self, params: FaceitHubsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-hubs",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-hubs", &params, RequestOptions::default())
             .await
     }
 
@@ -549,21 +495,13 @@ impl FaceitApi {
         params: FaceitHubsDetailedParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-hubs-detailed",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-hubs-detailed", &params, RequestOptions::default())
             .await
     }
 
     pub async fn leaderboard(&self, params: FaceitLeaderboardParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-leaderboard",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-leaderboard", &params, RequestOptions::default())
             .await
     }
 
@@ -595,81 +533,49 @@ impl FaceitApi {
 
     pub async fn maps(&self, params: FaceitMapsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-maps",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-maps", &params, RequestOptions::default())
             .await
     }
 
     pub async fn match_clips(&self, params: FaceitMatchClipsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-match-clips",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-match-clips", &params, RequestOptions::default())
             .await
     }
 
     pub async fn organizer(&self, params: FaceitOrganizerParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-organizer",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-organizer", &params, RequestOptions::default())
             .await
     }
 
     pub async fn player(&self, params: FaceitPlayerParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-player",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-player", &params, RequestOptions::default())
             .await
     }
 
     pub async fn player_rank(&self, params: FaceitPlayerRankParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-player-rank",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-player-rank", &params, RequestOptions::default())
             .await
     }
 
     pub async fn regions(&self, params: FaceitRegionsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-regions",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-regions", &params, RequestOptions::default())
             .await
     }
 
     pub async fn rule(&self, params: FaceitRuleParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-rule",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-rule", &params, RequestOptions::default())
             .await
     }
 
     pub async fn rules(&self, params: FaceitRulesParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-rules",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-rules", &params, RequestOptions::default())
             .await
     }
 
@@ -678,31 +584,19 @@ impl FaceitApi {
         params: FaceitSkillLevelsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-skill-levels",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-skill-levels", &params, RequestOptions::default())
             .await
     }
 
     pub async fn standings(&self, params: FaceitStandingsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-standings",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-standings", &params, RequestOptions::default())
             .await
     }
 
     pub async fn team(&self, params: FaceitTeamParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-team",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-team", &params, RequestOptions::default())
             .await
     }
 
@@ -721,12 +615,7 @@ impl FaceitApi {
 
     pub async fn user_skills(&self, params: FaceitUserSkillsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "faceit-user-skills",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("faceit-user-skills", &params, RequestOptions::default())
             .await
     }
-
 }
