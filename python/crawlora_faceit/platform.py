@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class FaceitClient(CrawloraClient):
     """Synchronous FACEIT API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-faceit-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-faceit-python/0.1.1')
         super().__init__(*args, **kwargs)
 
     def ban_reasons(self, **params: Any) -> Any:
@@ -223,7 +223,7 @@ class FaceitClient(CrawloraClient):
 class AsyncFaceitClient(AsyncCrawloraClient):
     """Asynchronous FACEIT API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-faceit-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-faceit-python/0.1.1')
         super().__init__(*args, **kwargs)
 
     async def ban_reasons(self, **params: Any) -> Any:

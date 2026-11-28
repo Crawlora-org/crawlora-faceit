@@ -325,6 +325,30 @@ def _example_values(platform: str, operations: list[dict[str, Any]]) -> list[tup
     elif platform == "faceit":
         add("faceit-games", {})
         add("faceit-banlist-stats", {})
+    elif platform == "mlb":
+        add("mlb-discovery", {})
+        add("mlb-editorial-feed", {"slug": "mlb"})
+    elif platform == "yahoo-sports":
+        add("yahoo-sports-dropdown-catalog", {})
+        add("yahoo-sports-game", {"league": "nfl"})
+    elif platform == "yahoo-finance":
+        add("yahoo-finance-calendars", {})
+        add("yahoo-finance-industries", {})
+    elif platform == "draftkings":
+        add("draftkings-casino-directory", {})
+        add("draftkings-casino-slots-guide", {})
+    elif platform == "rottentomatoes":
+        add("rottentomatoes-browse-filters", {})
+        add("rottentomatoes-browse-movies", {"list": "movies_in_theaters"})
+    elif platform == "x":
+        add("x-trending", {})
+        add("x-post", {"id": "1234567890"})
+    elif platform == "instagram":
+        add("instagram-profile", {"username": "instagram"})
+        add("instagram-post", {"id": "0", "post_id": "C0ffee12345"})
+    elif platform == "linkedin":
+        add("linkedin-product-categories", {})
+        add("linkedin-company", {"id": "microsoft"})
     elif platform == "amazon":
         add("amazon-search", {"k": "wireless headphones"})
         add("amazon-suggest", {"keyword": "wireless headphones"})
@@ -583,6 +607,14 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
         "chesscom": "17 8 * * *",
         "nba": "22 8 * * *",
         "faceit": "27 8 * * *",
+        "mlb": "32 8 * * *",
+        "yahoo-sports": "37 8 * * *",
+        "yahoo-finance": "42 8 * * *",
+        "draftkings": "47 8 * * *",
+        "rottentomatoes": "52 8 * * *",
+        "x": "57 8 * * *",
+        "instagram": "02 9 * * *",
+        "linkedin": "07 9 * * *",
     }
     try:
         sync_cron = sync_schedules[platform]

@@ -6,7 +6,7 @@
   "display_name": "FACEIT",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-faceit",
-  "golang_version": "0.1.0",
+  "golang_version": "0.1.1",
   "group_name": "faceit",
   "java_description": "Java client for Crawlora's hosted FACEIT API, with leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-faceit",
@@ -21,6 +21,6 @@
   "ruby_gem_name": "crawlora-faceit",
   "rust_crate_name": "crawlora-faceit",
   "rust_module_name": "crawlora_faceit",
-  "source_contract_sha256": "5e1c92b8b286bf7b9e57ebf5ffd4eb2fb0f6bb7b841166163f14922129cae144",
-  "version": "0.1.0"
+  "source_contract_sha256": "711493fc96ec36d7144d20f49288820643eb91630084586a9296b94c99d8496c",
+  "version": "0.1.1"
 }
