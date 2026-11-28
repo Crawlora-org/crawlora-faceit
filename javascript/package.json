@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/faceit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Crawlora FACEIT API client with 35 endpoints for leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=faceit-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-faceit/issues" },

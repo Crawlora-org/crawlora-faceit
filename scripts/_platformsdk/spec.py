@@ -52,6 +52,14 @@ PLATFORMS = {
     "chesscom": ("Chess.com", "ChessComClient"),
     "nba": ("NBA", "NBAClient"),
     "faceit": ("FACEIT", "FaceitClient"),
+    "mlb": ("MLB", "MLBClient"),
+    "yahoo-sports": ("Yahoo Sports", "YahooSportsClient"),
+    "yahoo-finance": ("Yahoo Finance", "YahooFinanceClient"),
+    "draftkings": ("DraftKings", "DraftKingsClient"),
+    "rottentomatoes": ("Rotten Tomatoes", "RottenTomatoesClient"),
+    "x": ("X", "XClient"),
+    "instagram": ("Instagram", "InstagramClient"),
+    "linkedin": ("LinkedIn", "LinkedInClient"),
 }
 # TikTok's public API uses product-area tags for several operation groups. Keep
 # those in the TikTok package while excluding neighboring products that share
@@ -65,6 +73,14 @@ PLATFORM_TAG_ALIASES = {
     "spotify": frozenset({"spotify", "spotifypodcasts"}),
     "speedrun": frozenset({"speedrun", "speedrun.com"}),
     "chesscom": frozenset({"chess.com", "chesscom"}),
+    "yahoo-sports": frozenset({"yahoo sports", "yahoo-sports"}),
+    "yahoo-finance": frozenset({"yahoo finance", "yahoo-finance"}),
+    "draftkings": frozenset({"draftkings", "draftkings casino", "draftkings daily fantasy sports", "draftkings pick6", "draftkings predictions", "draftkings racing", "draftkings sportsbook"}),
+    "rottentomatoes": frozenset({"rotten tomatoes", "rottentomatoes"}),
+    "mlb": frozenset({"mlb"}),
+    "x": frozenset({"x"}),
+    "instagram": frozenset({"instagram"}),
+    "linkedin": frozenset({"linkedin"}),
 }
 PLATFORM_EXCLUDED_TAGS = {
     "amazon": frozenset({"amazon jobs"}),
@@ -264,6 +280,38 @@ JAVA_DESCRIPTIONS = {
         "Java client for Crawlora's hosted FACEIT API, with leaderboards, players, teams, matches, tournaments, "
         "clips, hubs, and public game modes. Requires a Crawlora API key."
     ),
+    "mlb": (
+        "Java client for Crawlora's hosted MLB API, with game schedules and details, box scores, standings, "
+        "player and team statistics, news, and league discovery. Requires a Crawlora API key."
+    ),
+    "yahoo-sports": (
+        "Java client for Crawlora's hosted Yahoo Sports API, with league, team, player, game, schedule, "
+        "standings, rankings, and fantasy sports data. Requires a Crawlora API key."
+    ),
+    "yahoo-finance": (
+        "Java client for Crawlora's hosted Yahoo Finance API, with quotes, market data, company information, "
+        "financial statements, calendars, and chart history. Requires a Crawlora API key."
+    ),
+    "draftkings": (
+        "Java client for Crawlora's hosted DraftKings API, with public sportsbook, racing, daily fantasy, "
+        "Pick6, casino, and prediction-market catalogues. Requires a Crawlora API key."
+    ),
+    "rottentomatoes": (
+        "Java client for Crawlora's hosted Rotten Tomatoes API, with movie and TV discovery, browse filters, "
+        "critic profiles, reviews, and title details. Requires a Crawlora API key."
+    ),
+    "x": (
+        "Java client for Crawlora's hosted X API, with post search and details, profile information, "
+        "highlights, and public timeline data. Requires a Crawlora API key."
+    ),
+    "instagram": (
+        "Java client for Crawlora's hosted Instagram API, with public profile, post, comment, and Reels data. "
+        "Requires a Crawlora API key."
+    ),
+    "linkedin": (
+        "Java client for Crawlora's hosted LinkedIn API, with public company and product catalogue data. "
+        "Requires a Crawlora API key."
+    ),
 }
 HTTP_METHODS = frozenset({"get", "put", "post", "delete", "options", "head", "patch"})
 
@@ -275,7 +323,11 @@ def config_for(platform: str, *, version: str = "0.1.0", revision: str = "") -> 
     return {
         "platform": platform,
         "display_name": display,
-        "group_name": {"tiktok-mobile": "tiktokMobile"}.get(platform, platform),
+        "group_name": {
+            "tiktok-mobile": "tiktokMobile",
+            "yahoo-sports": "yahooSports",
+            "yahoo-finance": "yahooFinance",
+        }.get(platform, platform),
         "api_path_prefix": PLATFORM_PATH_PREFIXES.get(platform, ("/" + platform + "/",))[0],
         "class_name": cls,
         "async_class_name": "Async" + cls,
