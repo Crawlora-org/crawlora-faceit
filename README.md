@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted FACEIT API. Access 35 API endpo
 - Python: [`crawlora-faceit`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-faceit`](go.mod)
 - Ruby: [`crawlora-faceit`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-faceit:0.1.1`](java/README.md)
+- Java: [`net.crawlora:crawlora-faceit:0.2.0`](java/README.md)
 - PHP: [`crawlora/faceit`](php/README.md)
 - Rust: [`crawlora-faceit`](rust/README.md)
 

@@ -9,7 +9,7 @@ import {
 
 export class FaceitClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-faceit-js/0.1.1" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-faceit-js/0.2.0" });
     this["banReasons"] = (...args) => this.request("faceit-ban-reasons", ...args);
     this["banlist"] = (...args) => this.request("faceit-banlist", ...args);
     this["banlistStats"] = (...args) => this.request("faceit-banlist-stats", ...args);
@@ -57,5 +57,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.1";
+export const VERSION = "0.2.0";
 export default FaceitClient;

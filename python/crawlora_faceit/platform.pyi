@@ -80,6 +80,7 @@ ModelFaceitTeam = TypedDict('ModelFaceitTeam', {
     'country': NotRequired[str],
     'cover': NotRequired[str],
     'created_at': NotRequired[str],
+    'created_by': NotRequired[str],
     'description': NotRequired[str],
     'entity_type': NotRequired[str],
     'facebook': NotRequired[str],
@@ -90,11 +91,14 @@ ModelFaceitTeam = TypedDict('ModelFaceitTeam', {
     'members_ids': NotRequired[list[str]],
     'name': NotRequired[str],
     'nickname': NotRequired[str],
+    'officers': NotRequired[list[dict[str, Any]]],
+    'pending_members': NotRequired[list[dict[str, Any]]],
     'pending_members_ids': NotRequired[list[str]],
     'status': NotRequired[str],
     'team_type': NotRequired[str],
     'twitter': NotRequired[str],
     'updated_at': NotRequired[str],
+    'updated_by': NotRequired[str],
     'website': NotRequired[str],
     'youtube': NotRequired[str],
 }, total=False)
@@ -105,6 +109,7 @@ ModelFaceitTeamMember = TypedDict('ModelFaceitTeamMember', {
     'games': NotRequired[list[str]],
     'guid': NotRequired[str],
     'nickname': NotRequired[str],
+    'tags': NotRequired[list[str]],
 }, total=False)
 
 ModelFaceitStandingsResponse = TypedDict('ModelFaceitStandingsResponse', {
@@ -178,11 +183,13 @@ ModelFaceitRulesResponse = TypedDict('ModelFaceitRulesResponse', {
 ModelFaceitRule = TypedDict('ModelFaceitRule', {
     'body': NotRequired[str],
     'created_at': NotRequired[str],
+    'created_by': NotRequired[str],
     'game': NotRequired[str],
     'guid': NotRequired[str],
     'name': NotRequired[str],
     'organizer': NotRequired[str],
     'updated_at': NotRequired[str],
+    'updated_by': NotRequired[str],
 }, total=False)
 
 ModelFaceitRuleResponse = TypedDict('ModelFaceitRuleResponse', {
@@ -234,17 +241,26 @@ ModelFaceitPlayer = TypedDict('ModelFaceitPlayer', {
     'cover_image_url': NotRequired[str],
     'created_at': NotRequired[str],
     'flag': NotRequired[str],
+    'friends': NotRequired[list[str]],
     'games': NotRequired[dict[str, ModelFaceitPlayerGame]],
     'id': NotRequired[str],
     'matching_sound': NotRequired[str],
     'memberships': NotRequired[list[str]],
     'nickname': NotRequired[str],
+    'platforms': NotRequired[dict[str, Any]],
     'registration_status': NotRequired[str],
     'registration_status_v2': NotRequired[str],
+    'streaming': NotRequired[ModelFaceitPlayerStreaming],
     'tags': NotRequired[list[str]],
     'timezone': NotRequired[str],
+    'updated_by': NotRequired[str],
     'user_type': NotRequired[str],
     'verified': NotRequired[bool],
+    'version': NotRequired[int],
+}, total=False)
+
+ModelFaceitPlayerStreaming = TypedDict('ModelFaceitPlayerStreaming', {
+    'twitch_id': NotRequired[str],
 }, total=False)
 
 ModelFaceitPlayerGame = TypedDict('ModelFaceitPlayerGame', {
@@ -279,6 +295,7 @@ ModelFaceitOrganizer = TypedDict('ModelFaceitOrganizer', {
     'featured': NotRequired[bool],
     'features': NotRequired[list[str]],
     'featuring_countries': NotRequired[list[str]],
+    'featuring_order': NotRequired[int],
     'freemium_hub_enabled': NotRequired[bool],
     'games': NotRequired[list[str]],
     'geo_regions': NotRequired[list[str]],
@@ -295,20 +312,39 @@ ModelFaceitOrganizer = TypedDict('ModelFaceitOrganizer', {
 }, total=False)
 
 ModelFaceitOrganizerTier = TypedDict('ModelFaceitOrganizerTier', {
+    'admin_tool_settings_enabled': NotRequired[bool],
+    'afk_loss_settings_enabled': NotRequired[bool],
+    'allowed_championship_types': NotRequired[list[str]],
     'allowed_concurrent_competitions': NotRequired[int],
     'allowed_concurrent_hubs': NotRequired[int],
+    'allowed_to_set_on_hold': NotRequired[bool],
+    'ban_settings_enabled': NotRequired[bool],
+    'competition_admin_settings_enabled': NotRequired[bool],
+    'competition_auto_start_editing_enabled': NotRequired[bool],
+    'competitions_configuration': NotRequired[dict[str, Any]],
+    'create_posts': NotRequired[bool],
     'custom_prizes_enabled': NotRequired[bool],
+    'donations_enabled': NotRequired[bool],
     'faceit_points_prizes_enabled': NotRequired[bool],
+    'faceit_points_purchasing_enabled': NotRequired[bool],
     'level': NotRequired[int],
+    'live_streaming_enabled': NotRequired[bool],
     'max_competition_slots': NotRequired[int],
     'max_rules': NotRequired[int],
     'min_competition_slots': NotRequired[int],
+    'partner_icon_enabled': NotRequired[bool],
+    'permissions': NotRequired[list[str]],
     'prize_money_settings_enabled': NotRequired[bool],
+    'rules_settings_enabled': NotRequired[bool],
+    'sponsors_enabled': NotRequired[bool],
+    'transfers_enabled': NotRequired[bool],
+    'upgrade_cta_enabled': NotRequired[bool],
 }, total=False)
 
 ModelFaceitOrganizerSponsor = TypedDict('ModelFaceitOrganizerSponsor', {
     'guid': NotRequired[str],
     'image': NotRequired[str],
+    'is_about': NotRequired[dict[str, Any]],
     'name': NotRequired[str],
     'priority': NotRequired[int],
     'url': NotRequired[str],
@@ -316,6 +352,7 @@ ModelFaceitOrganizerSponsor = TypedDict('ModelFaceitOrganizerSponsor', {
 
 ModelFaceitOrganizerAdmin = TypedDict('ModelFaceitOrganizerAdmin', {
     'avatar_url': NotRequired[str],
+    'guid': NotRequired[str],
     'nickname': NotRequired[str],
     'role': NotRequired[str],
 }, total=False)
@@ -384,7 +421,10 @@ ModelFaceitLeaderboardDetailResponse = TypedDict('ModelFaceitLeaderboardDetailRe
 }, total=False)
 
 ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
+    'account_linkage_required': NotRequired[Any],
+    'allow_unfollow': NotRequired[Any],
     'balanced_scoring': NotRequired[Any],
+    'block_non_admin_editions': NotRequired[Any],
     'bracket_placement': NotRequired[int],
     'bye_team_result_action': NotRequired[str],
     'conclusion_criteria': NotRequired[str],
@@ -394,6 +434,7 @@ ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
     'drops_information': NotRequired[Any],
     'end_date': NotRequired[str],
     'entities': NotRequired[list[ModelFaceitLeaderboardEntityRef]],
+    'entity_for_shop_prizes_reservation': NotRequired[Any],
     'entity_id': NotRequired[str],
     'entity_type': NotRequired[str],
     'ffa_points': NotRequired[dict[str, int]],
@@ -401,6 +442,7 @@ ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
     'group': NotRequired[int],
     'hidden': NotRequired[bool],
     'id': NotRequired[str],
+    'is_user_unfollowed': NotRequired[Any],
     'last_modified': NotRequired[str],
     'leaderboard_mode': NotRequired[str],
     'leaderboard_name': NotRequired[str],
@@ -408,9 +450,16 @@ ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
     'membership_requirement': NotRequired[Any],
     'metadata': NotRequired[Any],
     'min_matches': NotRequired[int],
+    'multi_competition_id': NotRequired[Any],
     'notify_points_updates': NotRequired[bool],
     'organizer_id': NotRequired[str],
+    'part_of_multi_competition': NotRequired[Any],
+    'party_penalty_enabled': NotRequired[Any],
+    'payment_expiration_time': NotRequired[Any],
+    'payment_schedule_time': NotRequired[Any],
     'penalty': NotRequired[Any],
+    'pinned': NotRequired[Any],
+    'platform': NotRequired[Any],
     'points_per': NotRequired[Any],
     'points_per_draw': NotRequired[int],
     'points_per_loss': NotRequired[int],
@@ -425,17 +474,25 @@ ModelFaceitLeaderboardDetail = TypedDict('ModelFaceitLeaderboardDetail', {
     'region': NotRequired[str],
     'relegation_target': NotRequired[Any],
     'requirement': NotRequired[Any],
+    'roles_white_list': NotRequired[Any],
     'round': NotRequired[int],
     'rules': NotRequired[Any],
     'schedule': NotRequired[str],
+    'scoring_for_points_multiplier': NotRequired[Any],
+    'scoring_for_tag': NotRequired[Any],
     'season': NotRequired[int],
+    'source_entities': NotRequired[Any],
     'start_date': NotRequired[str],
     'starting_points': NotRequired[int],
     'status': NotRequired[str],
     'subtype': NotRequired[Any],
     'tag_requirement': NotRequired[Any],
     'technical_name': NotRequired[str],
+    'user_unfollowed': NotRequired[Any],
     'version': NotRequired[int],
+    'win_streak_bonus': NotRequired[Any],
+    'win_streak_enabled': NotRequired[Any],
+    'win_streak_wins_required': NotRequired[Any],
 }, total=False)
 
 ModelFaceitLeaderboardEntityRef = TypedDict('ModelFaceitLeaderboardEntityRef', {
@@ -523,11 +580,15 @@ ModelFaceitHubSelectionSettings = TypedDict('ModelFaceitHubSelectionSettings', {
 }, total=False)
 
 ModelFaceitHubRole = TypedDict('ModelFaceitHubRole', {
+    'chat_visibility_editable': NotRequired[bool],
     'color': NotRequired[str],
     'guid': NotRequired[str],
     'name': NotRequired[str],
+    'permission_groups': NotRequired[list[dict[str, Any]]],
+    'permissions': NotRequired[list[str]],
     'ranking': NotRequired[int],
     'type': NotRequired[str],
+    'visible_on_chat': NotRequired[bool],
 }, total=False)
 
 ModelFaceitHubOwner = TypedDict('ModelFaceitHubOwner', {
@@ -671,6 +732,7 @@ ModelFaceitHub = TypedDict('ModelFaceitHub', {
 
 ModelFaceitHubChild = TypedDict('ModelFaceitHubChild', {
     'category': NotRequired[str],
+    'club': NotRequired[bool],
     'current_players_joined': NotRequired[int],
     'game': NotRequired[str],
     'guid': NotRequired[str],
@@ -679,6 +741,7 @@ ModelFaceitHubChild = TypedDict('ModelFaceitHubChild', {
     'published': NotRequired[bool],
     'region': NotRequired[str],
     'relationship_type': NotRequired[str],
+    'whitelist_roles': NotRequired[list[str]],
 }, total=False)
 
 ModelFaceitGamesResponse = TypedDict('ModelFaceitGamesResponse', {
@@ -943,8 +1006,14 @@ ModelFaceitChampionshipSchedule = TypedDict('ModelFaceitChampionshipSchedule', {
 }, total=False)
 
 ModelFaceitChampionshipRole = TypedDict('ModelFaceitChampionshipRole', {
+    'chat_visibility_editable': NotRequired[bool],
+    'color': NotRequired[str],
     'id': NotRequired[str],
     'name': NotRequired[str],
+    'permission_groups': NotRequired[list[dict[str, Any]]],
+    'permissions': NotRequired[list[str]],
+    'ranking': NotRequired[int],
+    'visible_on_chat': NotRequired[bool],
 }, total=False)
 
 ModelFaceitChampionshipParticipants = TypedDict('ModelFaceitChampionshipParticipants', {
@@ -966,8 +1035,10 @@ ModelFaceitChampionshipMatchConfiguration = TypedDict('ModelFaceitChampionshipMa
     'label_en': NotRequired[str],
     'max_players': NotRequired[int],
     'name': NotRequired[str],
+    'overview': NotRequired[dict[str, Any]],
     'region': NotRequired[str],
     'team_size': NotRequired[int],
+    'tree': NotRequired[dict[str, Any]],
 }, total=False)
 
 ModelFaceitChampionshipJoinChecks = TypedDict('ModelFaceitChampionshipJoinChecks', {
@@ -977,6 +1048,7 @@ ModelFaceitChampionshipJoinChecks = TypedDict('ModelFaceitChampionshipJoinChecks
     'max_skill_level': NotRequired[int],
     'min_skill_level': NotRequired[int],
     'whitelist_geo_countries': NotRequired[list[str]],
+    'whitelist_geo_countries_min_players': NotRequired[int],
 }, total=False)
 
 ModelFaceitChampionshipGroup = TypedDict('ModelFaceitChampionshipGroup', {

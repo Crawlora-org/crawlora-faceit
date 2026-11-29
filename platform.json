@@ -2,11 +2,11 @@
   "api_path_prefix": "/faceit/",
   "async_class_name": "AsyncFaceitClient",
   "class_name": "FaceitClient",
-  "contract_revision": "sha256:d14c7026f59aa4e03ae84775c08493086732dd9c06000fca9bb721c3772e03cb",
+  "contract_revision": "sha256:e28cf409c283aeb0206b486cdf141f2a644793bd5ccad4d266edbc555cd5ceea",
   "display_name": "FACEIT",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-faceit",
-  "golang_version": "0.1.1",
+  "golang_version": "0.2.0",
   "group_name": "faceit",
   "java_description": "Java client for Crawlora's hosted FACEIT API, with leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-faceit",
@@ -17,10 +17,27 @@
   "php_repository": "https://github.com/Crawlora-org/crawlora-faceit",
   "platform": "faceit",
   "python_name": "crawlora-faceit",
+  "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: faceit-championship, faceit-hub, faceit-hubs-detailed, faceit-leaderboard-detail, faceit-organizer, faceit-player, faceit-rule, faceit-rules, faceit-team."
+      ],
+      "date": "2026-11-29",
+      "version": "0.2.0"
+    },
+    {
+      "changes": [
+        "Initial FACEIT platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.",
+        "Includes typed endpoint methods generated from contract revision `sha256:d14c7026f59aa4e03ae84775c08493086732dd9c06000fca9bb721c3772e03cb`."
+      ],
+      "date": "2026-10-07",
+      "version": "0.1.1"
+    }
+  ],
   "repository": "https://github.com/Crawlora-org/crawlora-faceit",
   "ruby_gem_name": "crawlora-faceit",
   "rust_crate_name": "crawlora-faceit",
   "rust_module_name": "crawlora_faceit",
-  "source_contract_sha256": "6d9ad367d456c0d032894f04848a710659280844d5a58fd4259dde6690027a48",
-  "version": "0.1.1"
+  "source_contract_sha256": "1bd4a5a5016d82f4e03982650091822d9fd32cb21ffb925df507fba88b609922",
+  "version": "0.2.0"
 }

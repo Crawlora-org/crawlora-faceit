@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — 2026-11-29
+
+- Updated operation contracts: faceit-championship, faceit-hub, faceit-hubs-detailed, faceit-leaderboard-detail, faceit-organizer, faceit-player, faceit-rule, faceit-rules, faceit-team.
+
 ## 0.1.1 — 2026-10-07
 
 - Initial FACEIT platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.

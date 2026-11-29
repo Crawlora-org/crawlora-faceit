@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = FaceitClient
 AsyncClient = AsyncFaceitClient
-__version__ = '0.1.1'
+__version__ = '0.2.0'
 DISPLAY_NAME = 'FACEIT'
 PLATFORM = 'faceit'
-CONTRACT_REVISION = 'sha256:d14c7026f59aa4e03ae84775c08493086732dd9c06000fca9bb721c3772e03cb'
+CONTRACT_REVISION = 'sha256:e28cf409c283aeb0206b486cdf141f2a644793bd5ccad4d266edbc555cd5ceea'
 
 __all__ = [
     "FaceitClient", "AsyncFaceitClient", "Client", "AsyncClient",

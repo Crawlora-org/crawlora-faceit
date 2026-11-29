@@ -443,6 +443,9 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "whitelist_geo_countries_min_players": {
+          "type": "integer"
         }
       },
       "type": "object"
@@ -473,11 +476,18 @@
         "name": {
           "type": "string"
         },
+        "overview": {
+          "description": "Overview is the complete upstream match overview (detections, timers,\ngrouping and finish types); Tree is the full match-voting configuration\ntree (maps, locations, game config, voting steps). Both are verbatim.",
+          "type": "object"
+        },
         "region": {
           "type": "string"
         },
         "team_size": {
           "type": "integer"
+        },
+        "tree": {
+          "type": "object"
         }
       },
       "type": "object"
@@ -632,11 +642,35 @@
     },
     "faceit.ChampionshipRole": {
       "properties": {
+        "chat_visibility_editable": {
+          "type": "boolean"
+        },
+        "color": {
+          "type": "string"
+        },
         "id": {
           "type": "string"
         },
         "name": {
           "type": "string"
+        },
+        "permission_groups": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ranking": {
+          "type": "integer"
+        },
+        "visible_on_chat": {
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -1295,6 +1329,9 @@
         "category": {
           "type": "string"
         },
+        "club": {
+          "type": "boolean"
+        },
         "current_players_joined": {
           "type": "integer"
         },
@@ -1318,6 +1355,12 @@
         },
         "relationship_type": {
           "type": "string"
+        },
+        "whitelist_roles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -1616,6 +1659,9 @@
     },
     "faceit.HubRole": {
       "properties": {
+        "chat_visibility_editable": {
+          "type": "boolean"
+        },
         "color": {
           "type": "string"
         },
@@ -1625,11 +1671,26 @@
         "name": {
           "type": "string"
         },
+        "permission_groups": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "ranking": {
           "type": "integer"
         },
         "type": {
           "type": "string"
+        },
+        "visible_on_chat": {
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -1842,7 +1903,10 @@
     },
     "faceit.LeaderboardDetail": {
       "properties": {
+        "account_linkage_required": {},
+        "allow_unfollow": {},
         "balanced_scoring": {},
+        "block_non_admin_editions": {},
         "bracket_placement": {
           "type": "integer"
         },
@@ -1871,6 +1935,7 @@
           },
           "type": "array"
         },
+        "entity_for_shop_prizes_reservation": {},
         "entity_id": {
           "type": "string"
         },
@@ -1895,6 +1960,7 @@
         "id": {
           "type": "string"
         },
+        "is_user_unfollowed": {},
         "last_modified": {
           "type": "string"
         },
@@ -1912,13 +1978,20 @@
         "min_matches": {
           "type": "integer"
         },
+        "multi_competition_id": {},
         "notify_points_updates": {
           "type": "boolean"
         },
         "organizer_id": {
           "type": "string"
         },
+        "part_of_multi_competition": {},
+        "party_penalty_enabled": {},
+        "payment_expiration_time": {},
+        "payment_schedule_time": {},
         "penalty": {},
+        "pinned": {},
+        "platform": {},
         "points_per": {},
         "points_per_draw": {
           "type": "integer"
@@ -1947,6 +2020,7 @@
         },
         "relegation_target": {},
         "requirement": {},
+        "roles_white_list": {},
         "round": {
           "type": "integer"
         },
@@ -1954,9 +2028,12 @@
         "schedule": {
           "type": "string"
         },
+        "scoring_for_points_multiplier": {},
+        "scoring_for_tag": {},
         "season": {
           "type": "integer"
         },
+        "source_entities": {},
         "start_date": {
           "type": "string"
         },
@@ -1971,10 +2048,14 @@
         "technical_name": {
           "type": "string"
         },
+        "user_unfollowed": {},
         "version": {
           "example": 1,
           "type": "integer"
-        }
+        },
+        "win_streak_bonus": {},
+        "win_streak_enabled": {},
+        "win_streak_wins_required": {}
       },
       "type": "object"
     },
@@ -2210,6 +2291,9 @@
           },
           "type": "array"
         },
+        "featuring_order": {
+          "type": "integer"
+        },
         "freemium_hub_enabled": {
           "type": "boolean"
         },
@@ -2268,6 +2352,9 @@
         "avatar_url": {
           "type": "string"
         },
+        "guid": {
+          "type": "string"
+        },
         "nickname": {
           "example": "Sabin_3",
           "type": "string"
@@ -2307,6 +2394,9 @@
         "image": {
           "type": "string"
         },
+        "is_about": {
+          "type": "object"
+        },
         "name": {
           "example": "SPONSOR",
           "type": "string"
@@ -2322,6 +2412,21 @@
     },
     "faceit.OrganizerTier": {
       "properties": {
+        "admin_tool_settings_enabled": {
+          "type": "boolean"
+        },
+        "afk_loss_settings_enabled": {
+          "type": "boolean"
+        },
+        "allowed_championship_types": {
+          "example": [
+            "bracket"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "allowed_concurrent_competitions": {
           "example": 10,
           "type": "integer"
@@ -2330,15 +2435,42 @@
           "example": 15,
           "type": "integer"
         },
+        "allowed_to_set_on_hold": {
+          "type": "boolean"
+        },
+        "ban_settings_enabled": {
+          "type": "boolean"
+        },
+        "competition_admin_settings_enabled": {
+          "type": "boolean"
+        },
+        "competition_auto_start_editing_enabled": {
+          "type": "boolean"
+        },
+        "competitions_configuration": {
+          "type": "object"
+        },
+        "create_posts": {
+          "type": "boolean"
+        },
         "custom_prizes_enabled": {
+          "type": "boolean"
+        },
+        "donations_enabled": {
           "type": "boolean"
         },
         "faceit_points_prizes_enabled": {
           "type": "boolean"
         },
+        "faceit_points_purchasing_enabled": {
+          "type": "boolean"
+        },
         "level": {
           "example": 80,
           "type": "integer"
+        },
+        "live_streaming_enabled": {
+          "type": "boolean"
         },
         "max_competition_slots": {
           "example": 128,
@@ -2352,7 +2484,28 @@
           "example": 2,
           "type": "integer"
         },
+        "partner_icon_enabled": {
+          "type": "boolean"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "prize_money_settings_enabled": {
+          "type": "boolean"
+        },
+        "rules_settings_enabled": {
+          "type": "boolean"
+        },
+        "sponsors_enabled": {
+          "type": "boolean"
+        },
+        "transfers_enabled": {
+          "type": "boolean"
+        },
+        "upgrade_cta_enabled": {
           "type": "boolean"
         }
       },
@@ -2388,6 +2541,15 @@
           "example": "cs2",
           "type": "string"
         },
+        "friends": {
+          "example": [
+            "b133d22c-0493-4f7c-b2ca-cddbeb33ec61"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "games": {
           "additionalProperties": {
             "$ref": "#/definitions/faceit.PlayerGame"
@@ -2415,6 +2577,9 @@
           "example": "dem0nnnnnnnn",
           "type": "string"
         },
+        "platforms": {
+          "type": "object"
+        },
         "registration_status": {
           "example": "active",
           "type": "string"
@@ -2422,6 +2587,9 @@
         "registration_status_v2": {
           "example": "ACTIVE",
           "type": "string"
+        },
+        "streaming": {
+          "$ref": "#/definitions/faceit.PlayerStreaming"
         },
         "tags": {
           "items": {
@@ -2433,6 +2601,10 @@
           "example": "Atlantic/Reykjavik",
           "type": "string"
         },
+        "updated_by": {
+          "example": "broker",
+          "type": "string"
+        },
         "user_type": {
           "example": "normal",
           "type": "string"
@@ -2440,6 +2612,10 @@
         "verified": {
           "example": true,
           "type": "boolean"
+        },
+        "version": {
+          "example": 4,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -2554,6 +2730,15 @@
       },
       "type": "object"
     },
+    "faceit.PlayerStreaming": {
+      "properties": {
+        "twitch_id": {
+          "example": "dem0nisio",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "faceit.RankingEntry": {
       "properties": {
         "elo": {
@@ -2655,6 +2840,9 @@
         "created_at": {
           "type": "string"
         },
+        "created_by": {
+          "type": "string"
+        },
         "game": {
           "example": "cs2",
           "type": "string"
@@ -2670,6 +2858,9 @@
           "type": "string"
         },
         "updated_at": {
+          "type": "string"
+        },
+        "updated_by": {
           "type": "string"
         }
       },
@@ -2928,6 +3119,9 @@
           "example": "Fri Sep 29 09:25:59 UTC 2023",
           "type": "string"
         },
+        "created_by": {
+          "type": "string"
+        },
         "description": {
           "type": "string"
         },
@@ -2969,6 +3163,18 @@
           "example": "TKR-",
           "type": "string"
         },
+        "officers": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "pending_members": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
         "pending_members_ids": {
           "items": {
             "type": "string"
@@ -2987,6 +3193,9 @@
           "type": "string"
         },
         "updated_at": {
+          "type": "string"
+        },
+        "updated_by": {
           "type": "string"
         },
         "website": {
@@ -3020,6 +3229,12 @@
         "nickname": {
           "example": "ShaZ1337",
           "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -5438,7 +5653,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one FACEIT profile: nickname, avatar and cover image, country, verified/registration status, memberships and per-game competitive state (Elo, region, skill level and level label). Exactly one of nickname and user_id is required. The ranking routes accept the user id returned here. A nickname that does not exist is an unknown entity and answers 404; profile friends, streaming ids and linked platform accounts are deliberately not mirrored.",
+        "description": "Returns one FACEIT profile: nickname, avatar and cover image, country, verified/registration status, memberships and per-game competitive state (Elo, region, skill level and level label). Exactly one of nickname and user_id is required. The ranking routes accept the user id returned here. A nickname that does not exist is an unknown entity and answers 404; the profile is passed through in full, including the friends list, the streaming id and the linked platform accounts.",
         "operationId": "faceit-player",
         "parameters": [
           {

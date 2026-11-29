@@ -455,6 +455,12 @@ pub struct ModelFaceitChampionshipJoinChecks {
         skip_serializing_if = "Option::is_none"
     )]
     pub whitelist_geo_countries: Option<Vec<String>>,
+    #[serde(
+        rename = "whitelist_geo_countries_min_players",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub whitelist_geo_countries_min_players: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -481,10 +487,14 @@ pub struct ModelFaceitChampionshipMatchConfiguration {
     pub max_players: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    #[serde(rename = "overview", default, skip_serializing_if = "Option::is_none")]
+    pub overview: Option<serde_json::Value>,
     #[serde(rename = "region", default, skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
     #[serde(rename = "team_size", default, skip_serializing_if = "Option::is_none")]
     pub team_size: Option<i64>,
+    #[serde(rename = "tree", default, skip_serializing_if = "Option::is_none")]
+    pub tree: Option<serde_json::Value>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -633,10 +643,38 @@ pub struct ModelFaceitChampionshipResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelFaceitChampionshipRole {
+    #[serde(
+        rename = "chat_visibility_editable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub chat_visibility_editable: Option<bool>,
+    #[serde(rename = "color", default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    #[serde(
+        rename = "permission_groups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub permission_groups: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "permissions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub permissions: Option<Vec<String>>,
+    #[serde(rename = "ranking", default, skip_serializing_if = "Option::is_none")]
+    pub ranking: Option<i64>,
+    #[serde(
+        rename = "visible_on_chat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub visible_on_chat: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -1317,6 +1355,8 @@ pub struct ModelFaceitHubChatSettings {
 pub struct ModelFaceitHubChild {
     #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
+    #[serde(rename = "club", default, skip_serializing_if = "Option::is_none")]
+    pub club: Option<bool>,
     #[serde(
         rename = "current_players_joined",
         default,
@@ -1341,6 +1381,12 @@ pub struct ModelFaceitHubChild {
         skip_serializing_if = "Option::is_none"
     )]
     pub relationship_type: Option<String>,
+    #[serde(
+        rename = "whitelist_roles",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub whitelist_roles: Option<Vec<String>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -1701,16 +1747,40 @@ pub struct ModelFaceitHubResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelFaceitHubRole {
+    #[serde(
+        rename = "chat_visibility_editable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub chat_visibility_editable: Option<bool>,
     #[serde(rename = "color", default, skip_serializing_if = "Option::is_none")]
     pub color: Option<String>,
     #[serde(rename = "guid", default, skip_serializing_if = "Option::is_none")]
     pub guid: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    #[serde(
+        rename = "permission_groups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub permission_groups: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "permissions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub permissions: Option<Vec<String>>,
     #[serde(rename = "ranking", default, skip_serializing_if = "Option::is_none")]
     pub ranking: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
+    #[serde(
+        rename = "visible_on_chat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub visible_on_chat: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -1978,11 +2048,29 @@ pub struct ModelFaceitLeaderboard {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelFaceitLeaderboardDetail {
     #[serde(
+        rename = "account_linkage_required",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub account_linkage_required: Option<serde_json::Value>,
+    #[serde(
+        rename = "allow_unfollow",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allow_unfollow: Option<serde_json::Value>,
+    #[serde(
         rename = "balanced_scoring",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub balanced_scoring: Option<serde_json::Value>,
+    #[serde(
+        rename = "block_non_admin_editions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_non_admin_editions: Option<serde_json::Value>,
     #[serde(
         rename = "bracket_placement",
         default,
@@ -2025,6 +2113,12 @@ pub struct ModelFaceitLeaderboardDetail {
     pub end_date: Option<String>,
     #[serde(rename = "entities", default, skip_serializing_if = "Option::is_none")]
     pub entities: Option<Vec<ModelFaceitLeaderboardEntityRef>>,
+    #[serde(
+        rename = "entity_for_shop_prizes_reservation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub entity_for_shop_prizes_reservation: Option<serde_json::Value>,
     #[serde(rename = "entity_id", default, skip_serializing_if = "Option::is_none")]
     pub entity_id: Option<String>,
     #[serde(
@@ -2047,6 +2141,12 @@ pub struct ModelFaceitLeaderboardDetail {
     pub hidden: Option<bool>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
+    #[serde(
+        rename = "is_user_unfollowed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_user_unfollowed: Option<serde_json::Value>,
     #[serde(
         rename = "last_modified",
         default,
@@ -2086,6 +2186,12 @@ pub struct ModelFaceitLeaderboardDetail {
     )]
     pub min_matches: Option<i64>,
     #[serde(
+        rename = "multi_competition_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multi_competition_id: Option<serde_json::Value>,
+    #[serde(
         rename = "notify_points_updates",
         default,
         skip_serializing_if = "Option::is_none"
@@ -2097,8 +2203,36 @@ pub struct ModelFaceitLeaderboardDetail {
         skip_serializing_if = "Option::is_none"
     )]
     pub organizer_id: Option<String>,
+    #[serde(
+        rename = "part_of_multi_competition",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub part_of_multi_competition: Option<serde_json::Value>,
+    #[serde(
+        rename = "party_penalty_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub party_penalty_enabled: Option<serde_json::Value>,
+    #[serde(
+        rename = "payment_expiration_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub payment_expiration_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "payment_schedule_time",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub payment_schedule_time: Option<serde_json::Value>,
     #[serde(rename = "penalty", default, skip_serializing_if = "Option::is_none")]
     pub penalty: Option<serde_json::Value>,
+    #[serde(rename = "pinned", default, skip_serializing_if = "Option::is_none")]
+    pub pinned: Option<serde_json::Value>,
+    #[serde(rename = "platform", default, skip_serializing_if = "Option::is_none")]
+    pub platform: Option<serde_json::Value>,
     #[serde(
         rename = "points_per",
         default,
@@ -2175,14 +2309,38 @@ pub struct ModelFaceitLeaderboardDetail {
         skip_serializing_if = "Option::is_none"
     )]
     pub requirement: Option<serde_json::Value>,
+    #[serde(
+        rename = "roles_white_list",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub roles_white_list: Option<serde_json::Value>,
     #[serde(rename = "round", default, skip_serializing_if = "Option::is_none")]
     pub round: Option<i64>,
     #[serde(rename = "rules", default, skip_serializing_if = "Option::is_none")]
     pub rules: Option<serde_json::Value>,
     #[serde(rename = "schedule", default, skip_serializing_if = "Option::is_none")]
     pub schedule: Option<String>,
+    #[serde(
+        rename = "scoring_for_points_multiplier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scoring_for_points_multiplier: Option<serde_json::Value>,
+    #[serde(
+        rename = "scoring_for_tag",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scoring_for_tag: Option<serde_json::Value>,
     #[serde(rename = "season", default, skip_serializing_if = "Option::is_none")]
     pub season: Option<i64>,
+    #[serde(
+        rename = "source_entities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_entities: Option<serde_json::Value>,
     #[serde(
         rename = "start_date",
         default,
@@ -2211,8 +2369,32 @@ pub struct ModelFaceitLeaderboardDetail {
         skip_serializing_if = "Option::is_none"
     )]
     pub technical_name: Option<String>,
+    #[serde(
+        rename = "user_unfollowed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_unfollowed: Option<serde_json::Value>,
     #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
+    #[serde(
+        rename = "win_streak_bonus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub win_streak_bonus: Option<serde_json::Value>,
+    #[serde(
+        rename = "win_streak_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub win_streak_enabled: Option<serde_json::Value>,
+    #[serde(
+        rename = "win_streak_wins_required",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub win_streak_wins_required: Option<serde_json::Value>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -2420,6 +2602,12 @@ pub struct ModelFaceitOrganizer {
     )]
     pub featuring_countries: Option<Vec<String>>,
     #[serde(
+        rename = "featuring_order",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub featuring_order: Option<i64>,
+    #[serde(
         rename = "freemium_hub_enabled",
         default,
         skip_serializing_if = "Option::is_none"
@@ -2469,6 +2657,8 @@ pub struct ModelFaceitOrganizerAdmin {
         skip_serializing_if = "Option::is_none"
     )]
     pub avatar_url: Option<String>,
+    #[serde(rename = "guid", default, skip_serializing_if = "Option::is_none")]
+    pub guid: Option<String>,
     #[serde(rename = "nickname", default, skip_serializing_if = "Option::is_none")]
     pub nickname: Option<String>,
     #[serde(rename = "role", default, skip_serializing_if = "Option::is_none")]
@@ -2505,6 +2695,8 @@ pub struct ModelFaceitOrganizerSponsor {
     pub guid: Option<String>,
     #[serde(rename = "image", default, skip_serializing_if = "Option::is_none")]
     pub image: Option<String>,
+    #[serde(rename = "is_about", default, skip_serializing_if = "Option::is_none")]
+    pub is_about: Option<serde_json::Value>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "priority", default, skip_serializing_if = "Option::is_none")]
@@ -2518,6 +2710,24 @@ pub struct ModelFaceitOrganizerSponsor {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelFaceitOrganizerTier {
     #[serde(
+        rename = "admin_tool_settings_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub admin_tool_settings_enabled: Option<bool>,
+    #[serde(
+        rename = "afk_loss_settings_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub afk_loss_settings_enabled: Option<bool>,
+    #[serde(
+        rename = "allowed_championship_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allowed_championship_types: Option<Vec<String>>,
+    #[serde(
         rename = "allowed_concurrent_competitions",
         default,
         skip_serializing_if = "Option::is_none"
@@ -2530,19 +2740,73 @@ pub struct ModelFaceitOrganizerTier {
     )]
     pub allowed_concurrent_hubs: Option<i64>,
     #[serde(
+        rename = "allowed_to_set_on_hold",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allowed_to_set_on_hold: Option<bool>,
+    #[serde(
+        rename = "ban_settings_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ban_settings_enabled: Option<bool>,
+    #[serde(
+        rename = "competition_admin_settings_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub competition_admin_settings_enabled: Option<bool>,
+    #[serde(
+        rename = "competition_auto_start_editing_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub competition_auto_start_editing_enabled: Option<bool>,
+    #[serde(
+        rename = "competitions_configuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub competitions_configuration: Option<serde_json::Value>,
+    #[serde(
+        rename = "create_posts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub create_posts: Option<bool>,
+    #[serde(
         rename = "custom_prizes_enabled",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_prizes_enabled: Option<bool>,
     #[serde(
+        rename = "donations_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub donations_enabled: Option<bool>,
+    #[serde(
         rename = "faceit_points_prizes_enabled",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub faceit_points_prizes_enabled: Option<bool>,
+    #[serde(
+        rename = "faceit_points_purchasing_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub faceit_points_purchasing_enabled: Option<bool>,
     #[serde(rename = "level", default, skip_serializing_if = "Option::is_none")]
     pub level: Option<i64>,
+    #[serde(
+        rename = "live_streaming_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_streaming_enabled: Option<bool>,
     #[serde(
         rename = "max_competition_slots",
         default,
@@ -2558,11 +2822,47 @@ pub struct ModelFaceitOrganizerTier {
     )]
     pub min_competition_slots: Option<i64>,
     #[serde(
+        rename = "partner_icon_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub partner_icon_enabled: Option<bool>,
+    #[serde(
+        rename = "permissions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub permissions: Option<Vec<String>>,
+    #[serde(
         rename = "prize_money_settings_enabled",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub prize_money_settings_enabled: Option<bool>,
+    #[serde(
+        rename = "rules_settings_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rules_settings_enabled: Option<bool>,
+    #[serde(
+        rename = "sponsors_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sponsors_enabled: Option<bool>,
+    #[serde(
+        rename = "transfers_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub transfers_enabled: Option<bool>,
+    #[serde(
+        rename = "upgrade_cta_enabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub upgrade_cta_enabled: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -2599,6 +2899,8 @@ pub struct ModelFaceitPlayer {
     pub created_at: Option<String>,
     #[serde(rename = "flag", default, skip_serializing_if = "Option::is_none")]
     pub flag: Option<String>,
+    #[serde(rename = "friends", default, skip_serializing_if = "Option::is_none")]
+    pub friends: Option<Vec<String>>,
     #[serde(rename = "games", default, skip_serializing_if = "Option::is_none")]
     pub games: Option<std::collections::BTreeMap<String, ModelFaceitPlayerGame>>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
@@ -2617,6 +2919,8 @@ pub struct ModelFaceitPlayer {
     pub memberships: Option<Vec<String>>,
     #[serde(rename = "nickname", default, skip_serializing_if = "Option::is_none")]
     pub nickname: Option<String>,
+    #[serde(rename = "platforms", default, skip_serializing_if = "Option::is_none")]
+    pub platforms: Option<serde_json::Value>,
     #[serde(
         rename = "registration_status",
         default,
@@ -2629,14 +2933,24 @@ pub struct ModelFaceitPlayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub registration_status_v2: Option<String>,
+    #[serde(rename = "streaming", default, skip_serializing_if = "Option::is_none")]
+    pub streaming: Option<ModelFaceitPlayerStreaming>,
     #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
     #[serde(rename = "timezone", default, skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
+    #[serde(
+        rename = "updated_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub updated_by: Option<String>,
     #[serde(rename = "user_type", default, skip_serializing_if = "Option::is_none")]
     pub user_type: Option<String>,
     #[serde(rename = "verified", default, skip_serializing_if = "Option::is_none")]
     pub verified: Option<bool>,
+    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -2750,6 +3064,14 @@ pub struct ModelFaceitPlayerResponse {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelFaceitPlayerStreaming {
+    #[serde(rename = "twitch_id", default, skip_serializing_if = "Option::is_none")]
+    pub twitch_id: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelFaceitRankingEntry {
     #[serde(rename = "elo", default, skip_serializing_if = "Option::is_none")]
     pub elo: Option<i64>,
@@ -2843,6 +3165,12 @@ pub struct ModelFaceitRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub created_at: Option<String>,
+    #[serde(
+        rename = "created_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub created_by: Option<String>,
     #[serde(rename = "game", default, skip_serializing_if = "Option::is_none")]
     pub game: Option<String>,
     #[serde(rename = "guid", default, skip_serializing_if = "Option::is_none")]
@@ -2857,6 +3185,12 @@ pub struct ModelFaceitRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub updated_at: Option<String>,
+    #[serde(
+        rename = "updated_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub updated_by: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -3110,6 +3444,12 @@ pub struct ModelFaceitTeam {
     )]
     pub created_at: Option<String>,
     #[serde(
+        rename = "created_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub created_by: Option<String>,
+    #[serde(
         rename = "description",
         default,
         skip_serializing_if = "Option::is_none"
@@ -3141,6 +3481,14 @@ pub struct ModelFaceitTeam {
     pub name: Option<String>,
     #[serde(rename = "nickname", default, skip_serializing_if = "Option::is_none")]
     pub nickname: Option<String>,
+    #[serde(rename = "officers", default, skip_serializing_if = "Option::is_none")]
+    pub officers: Option<Vec<serde_json::Value>>,
+    #[serde(
+        rename = "pending_members",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pending_members: Option<Vec<serde_json::Value>>,
     #[serde(
         rename = "pending_members_ids",
         default,
@@ -3159,6 +3507,12 @@ pub struct ModelFaceitTeam {
         skip_serializing_if = "Option::is_none"
     )]
     pub updated_at: Option<String>,
+    #[serde(
+        rename = "updated_by",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub updated_by: Option<String>,
     #[serde(rename = "website", default, skip_serializing_if = "Option::is_none")]
     pub website: Option<String>,
     #[serde(rename = "youtube", default, skip_serializing_if = "Option::is_none")]
@@ -3179,6 +3533,8 @@ pub struct ModelFaceitTeamMember {
     pub guid: Option<String>,
     #[serde(rename = "nickname", default, skip_serializing_if = "Option::is_none")]
     pub nickname: Option<String>,
+    #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }

@@ -55,6 +55,7 @@ export interface ModelFaceitTeam {
   "country"?: string;
   "cover"?: string;
   "created_at"?: string;
+  "created_by"?: string;
   "description"?: string;
   "entity_type"?: string;
   "facebook"?: string;
@@ -65,11 +66,14 @@ export interface ModelFaceitTeam {
   "members_ids"?: Array<string>;
   "name"?: string;
   "nickname"?: string;
+  "officers"?: Array<Record<string, unknown>>;
+  "pending_members"?: Array<Record<string, unknown>>;
   "pending_members_ids"?: Array<string>;
   "status"?: string;
   "team_type"?: string;
   "twitter"?: string;
   "updated_at"?: string;
+  "updated_by"?: string;
   "website"?: string;
   "youtube"?: string;
 }
@@ -80,6 +84,7 @@ export interface ModelFaceitTeamMember {
   "games"?: Array<string>;
   "guid"?: string;
   "nickname"?: string;
+  "tags"?: Array<string>;
 }
 
 export interface ModelFaceitStandingsResponse {
@@ -153,11 +158,13 @@ export interface ModelFaceitRulesResponse {
 export interface ModelFaceitRule {
   "body"?: string;
   "created_at"?: string;
+  "created_by"?: string;
   "game"?: string;
   "guid"?: string;
   "name"?: string;
   "organizer"?: string;
   "updated_at"?: string;
+  "updated_by"?: string;
 }
 
 export interface ModelFaceitRuleResponse {
@@ -209,17 +216,26 @@ export interface ModelFaceitPlayer {
   "cover_image_url"?: string;
   "created_at"?: string;
   "flag"?: string;
+  "friends"?: Array<string>;
   "games"?: Record<string, ModelFaceitPlayerGame>;
   "id"?: string;
   "matching_sound"?: string;
   "memberships"?: Array<string>;
   "nickname"?: string;
+  "platforms"?: Record<string, unknown>;
   "registration_status"?: string;
   "registration_status_v2"?: string;
+  "streaming"?: ModelFaceitPlayerStreaming;
   "tags"?: Array<string>;
   "timezone"?: string;
+  "updated_by"?: string;
   "user_type"?: string;
   "verified"?: boolean;
+  "version"?: number;
+}
+
+export interface ModelFaceitPlayerStreaming {
+  "twitch_id"?: string;
 }
 
 export interface ModelFaceitPlayerGame {
@@ -254,6 +270,7 @@ export interface ModelFaceitOrganizer {
   "featured"?: boolean;
   "features"?: Array<string>;
   "featuring_countries"?: Array<string>;
+  "featuring_order"?: number;
   "freemium_hub_enabled"?: boolean;
   "games"?: Array<string>;
   "geo_regions"?: Array<string>;
@@ -270,20 +287,39 @@ export interface ModelFaceitOrganizer {
 }
 
 export interface ModelFaceitOrganizerTier {
+  "admin_tool_settings_enabled"?: boolean;
+  "afk_loss_settings_enabled"?: boolean;
+  "allowed_championship_types"?: Array<string>;
   "allowed_concurrent_competitions"?: number;
   "allowed_concurrent_hubs"?: number;
+  "allowed_to_set_on_hold"?: boolean;
+  "ban_settings_enabled"?: boolean;
+  "competition_admin_settings_enabled"?: boolean;
+  "competition_auto_start_editing_enabled"?: boolean;
+  "competitions_configuration"?: Record<string, unknown>;
+  "create_posts"?: boolean;
   "custom_prizes_enabled"?: boolean;
+  "donations_enabled"?: boolean;
   "faceit_points_prizes_enabled"?: boolean;
+  "faceit_points_purchasing_enabled"?: boolean;
   "level"?: number;
+  "live_streaming_enabled"?: boolean;
   "max_competition_slots"?: number;
   "max_rules"?: number;
   "min_competition_slots"?: number;
+  "partner_icon_enabled"?: boolean;
+  "permissions"?: Array<string>;
   "prize_money_settings_enabled"?: boolean;
+  "rules_settings_enabled"?: boolean;
+  "sponsors_enabled"?: boolean;
+  "transfers_enabled"?: boolean;
+  "upgrade_cta_enabled"?: boolean;
 }
 
 export interface ModelFaceitOrganizerSponsor {
   "guid"?: string;
   "image"?: string;
+  "is_about"?: Record<string, unknown>;
   "name"?: string;
   "priority"?: number;
   "url"?: string;
@@ -291,6 +327,7 @@ export interface ModelFaceitOrganizerSponsor {
 
 export interface ModelFaceitOrganizerAdmin {
   "avatar_url"?: string;
+  "guid"?: string;
   "nickname"?: string;
   "role"?: string;
 }
@@ -359,7 +396,10 @@ export interface ModelFaceitLeaderboardDetailResponse {
 }
 
 export interface ModelFaceitLeaderboardDetail {
+  "account_linkage_required"?: unknown;
+  "allow_unfollow"?: unknown;
   "balanced_scoring"?: unknown;
+  "block_non_admin_editions"?: unknown;
   "bracket_placement"?: number;
   "bye_team_result_action"?: string;
   "conclusion_criteria"?: string;
@@ -369,6 +409,7 @@ export interface ModelFaceitLeaderboardDetail {
   "drops_information"?: unknown;
   "end_date"?: string;
   "entities"?: Array<ModelFaceitLeaderboardEntityRef>;
+  "entity_for_shop_prizes_reservation"?: unknown;
   "entity_id"?: string;
   "entity_type"?: string;
   "ffa_points"?: Record<string, number>;
@@ -376,6 +417,7 @@ export interface ModelFaceitLeaderboardDetail {
   "group"?: number;
   "hidden"?: boolean;
   "id"?: string;
+  "is_user_unfollowed"?: unknown;
   "last_modified"?: string;
   "leaderboard_mode"?: string;
   "leaderboard_name"?: string;
@@ -383,9 +425,16 @@ export interface ModelFaceitLeaderboardDetail {
   "membership_requirement"?: unknown;
   "metadata"?: unknown;
   "min_matches"?: number;
+  "multi_competition_id"?: unknown;
   "notify_points_updates"?: boolean;
   "organizer_id"?: string;
+  "part_of_multi_competition"?: unknown;
+  "party_penalty_enabled"?: unknown;
+  "payment_expiration_time"?: unknown;
+  "payment_schedule_time"?: unknown;
   "penalty"?: unknown;
+  "pinned"?: unknown;
+  "platform"?: unknown;
   "points_per"?: unknown;
   "points_per_draw"?: number;
   "points_per_loss"?: number;
@@ -400,17 +449,25 @@ export interface ModelFaceitLeaderboardDetail {
   "region"?: string;
   "relegation_target"?: unknown;
   "requirement"?: unknown;
+  "roles_white_list"?: unknown;
   "round"?: number;
   "rules"?: unknown;
   "schedule"?: string;
+  "scoring_for_points_multiplier"?: unknown;
+  "scoring_for_tag"?: unknown;
   "season"?: number;
+  "source_entities"?: unknown;
   "start_date"?: string;
   "starting_points"?: number;
   "status"?: string;
   "subtype"?: unknown;
   "tag_requirement"?: unknown;
   "technical_name"?: string;
+  "user_unfollowed"?: unknown;
   "version"?: number;
+  "win_streak_bonus"?: unknown;
+  "win_streak_enabled"?: unknown;
+  "win_streak_wins_required"?: unknown;
 }
 
 export interface ModelFaceitLeaderboardEntityRef {
@@ -498,11 +555,15 @@ export interface ModelFaceitHubSelectionSettings {
 }
 
 export interface ModelFaceitHubRole {
+  "chat_visibility_editable"?: boolean;
   "color"?: string;
   "guid"?: string;
   "name"?: string;
+  "permission_groups"?: Array<Record<string, unknown>>;
+  "permissions"?: Array<string>;
   "ranking"?: number;
   "type"?: string;
+  "visible_on_chat"?: boolean;
 }
 
 export interface ModelFaceitHubOwner {
@@ -646,6 +707,7 @@ export interface ModelFaceitHub {
 
 export interface ModelFaceitHubChild {
   "category"?: string;
+  "club"?: boolean;
   "current_players_joined"?: number;
   "game"?: string;
   "guid"?: string;
@@ -654,6 +716,7 @@ export interface ModelFaceitHubChild {
   "published"?: boolean;
   "region"?: string;
   "relationship_type"?: string;
+  "whitelist_roles"?: Array<string>;
 }
 
 export interface ModelFaceitGamesResponse {
@@ -918,8 +981,14 @@ export interface ModelFaceitChampionshipSchedule {
 }
 
 export interface ModelFaceitChampionshipRole {
+  "chat_visibility_editable"?: boolean;
+  "color"?: string;
   "id"?: string;
   "name"?: string;
+  "permission_groups"?: Array<Record<string, unknown>>;
+  "permissions"?: Array<string>;
+  "ranking"?: number;
+  "visible_on_chat"?: boolean;
 }
 
 export interface ModelFaceitChampionshipParticipants {
@@ -941,8 +1010,10 @@ export interface ModelFaceitChampionshipMatchConfiguration {
   "label_en"?: string;
   "max_players"?: number;
   "name"?: string;
+  "overview"?: Record<string, unknown>;
   "region"?: string;
   "team_size"?: number;
+  "tree"?: Record<string, unknown>;
 }
 
 export interface ModelFaceitChampionshipJoinChecks {
@@ -952,6 +1023,7 @@ export interface ModelFaceitChampionshipJoinChecks {
   "max_skill_level"?: number;
   "min_skill_level"?: number;
   "whitelist_geo_countries"?: Array<string>;
+  "whitelist_geo_countries_min_players"?: number;
 }
 
 export interface ModelFaceitChampionshipGroup {

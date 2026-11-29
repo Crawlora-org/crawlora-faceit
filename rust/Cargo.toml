@@ -1,6 +1,6 @@
 [package]
 name = "crawlora-faceit"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.88"
 description = "Typed Rust client for Crawlora's hosted FACEIT API. Requires a Crawlora API key."

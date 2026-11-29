@@ -26,7 +26,7 @@ test("serializes required query/path values, adds API key and platform User-Agen
   await client.request("faceit-best-clips", {"game": "cs2", "user_id": "sample", "from": "sample", "to": "sample"});
   assert.match(seen.url, /\/faceit\/best\-clips/);
   assert.equal(seen.headers["x-api-key"], "secret");
-  assert.equal(seen.headers["user-agent"], "crawlora-faceit-js/0.1.1");
+  assert.equal(seen.headers["user-agent"], "crawlora-faceit-js/0.2.0");
 });
 
 test("allows caller User-Agent override and response text mode", async () => {

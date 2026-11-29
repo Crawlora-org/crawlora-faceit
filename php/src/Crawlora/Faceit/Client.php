@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'faceit';
-    public const VERSION = '0.1.1';
+    public const VERSION = '0.2.0';
     public const OPERATION_COUNT = 35;
     public const OPERATION_IDS = ["faceit-ban-reasons", "faceit-banlist", "faceit-banlist-stats", "faceit-best-clips", "faceit-championship", "faceit-championship-bracket", "faceit-championship-participants", "faceit-championship-search", "faceit-clip", "faceit-clips", "faceit-competition-matches", "faceit-fpl", "faceit-game-modes", "faceit-games", "faceit-hub", "faceit-hub-categories", "faceit-hub-memberships", "faceit-hubs", "faceit-hubs-detailed", "faceit-leaderboard", "faceit-leaderboard-detail", "faceit-leaderboard-statuses", "faceit-maps", "faceit-match-clips", "faceit-organizer", "faceit-player", "faceit-player-rank", "faceit-regions", "faceit-rule", "faceit-rules", "faceit-skill-levels", "faceit-standings", "faceit-team", "faceit-tournaments-past", "faceit-user-skills"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-faceit-php/0.1.1',
+            'User-Agent: crawlora-faceit-php/0.2.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {
