@@ -8,7 +8,7 @@
   <version>0.2.0</version>
   <packaging>jar</packaging>
   <name>Crawlora FACEIT Java Client</name>
-  <description>Java client for Crawlora's hosted FACEIT API, with leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes. Requires a Crawlora API key.</description>
+  <description>Java client for Crawlora's hosted FACEIT API. Access leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes. Requires a Crawlora API key.</description>
   <url>https://crawlora.net/?utm_source=maven-central&amp;utm_medium=referral&amp;utm_campaign=platform-clients&amp;utm_content=faceit-java-homepage</url>
   <licenses><license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url><distribution>repo</distribution></license></licenses>
   <developers><developer><name>Crawlora</name><organization>Crawlora</organization><organizationUrl>https://crawlora.net/?utm_source=maven-central&amp;utm_medium=referral&amp;utm_campaign=platform-clients&amp;utm_content=faceit-java-organization-homepage</organizationUrl></developer></developers>
