@@ -2,6 +2,8 @@
 
 This Ruby gem calls Crawlora's hosted FACEIT API at `https://api.crawlora.net/api/v1`. It exposes 35 endpoints covering leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes; it does not call or scrape FACEIT directly. Requests require your Crawlora API key and use your account's service plan.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=faceit-ruby-playground) · [Sign up](https://crawlora.net/signup?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=faceit-ruby-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=faceit-ruby-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=faceit-ruby-pricing)
+
 ## Install
 
 ```ruby

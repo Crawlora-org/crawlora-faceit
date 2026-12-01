@@ -1,6 +1,6 @@
 {
   "name": "crawlora/faceit",
-  "description": "Crawlora FACEIT API client with 35 endpoints for leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes",
+  "description": "PHP client for Crawlora's hosted FACEIT API. Access leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -43,6 +43,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=faceit-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-faceit",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=faceit-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-faceit/blob/main/php/README.md"
   }
 }

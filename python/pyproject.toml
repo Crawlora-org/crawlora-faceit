@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-faceit"
 version = "0.2.0"
-description = "Crawlora FACEIT API client with 35 endpoints for leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes"
+description = "Python client for Crawlora's hosted FACEIT API. Access leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "faceit", "faceit-api", "faceit-scraper", "faceit-data", "faceit-leaderboards", "faceit-players", "faceit-teams", "faceit-matches", "faceit-tournaments", "faceit-clips", "faceit-hubs", "faceit-public-game-modes"]
 requires-python = ">=3.10"

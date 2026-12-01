@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-faceit"
   spec.version = Crawlora::Faceit::VERSION
   spec.summary = "FACEIT API client for Crawlora (35 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted FACEIT API. Covers leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes across 35 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted FACEIT API. Access leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"
